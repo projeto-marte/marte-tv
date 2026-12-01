@@ -1,0 +1,298 @@
+/* ==========================================================
+   MARTE TV - estilo (mesmas cores da página MARTE TV do Power BI)
+   ========================================================== */
+
+:root {
+  --fundo: #0A1F33;
+  --card: #10294A;
+  --borda: #1D3B5E;
+  --rotulo: #8FA6BC;
+  --branco: #F1F5F9;
+  --azul: #5AA9DF;
+  --laranja: #E58F1F;
+  --barra: #D9861C;
+  --ouro-claro: #F5C46A;
+  --ouro: #F0B24A;
+  --cinza: #C9D3DD;
+  --fonte: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--branco);
+  font-family: var(--fonte);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { overflow: hidden; }
+
+/* ----------------------------------------------------------
+   PALCO 1920x1080 (modo TV / tela larga)
+   O app.js escala o palco para caber na tela inteira.
+   ---------------------------------------------------------- */
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  padding: 18px 24px 24px;
+  transform-origin: 0 0;
+  display: grid;
+  grid-template-rows: 96px 190px 30px 150px 1fr;
+  row-gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rotulo {
+  color: var(--rotulo);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: .3px;
+}
+
+.valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1;
+}
+
+.branco  { color: var(--branco); }
+.azul    { color: var(--azul); }
+.laranja { color: var(--laranja); }
+
+/* Cabeçalho */
+
+.topo {
+  display: grid;
+  grid-template-columns: 112px 1fr 198px 270px 190px;
+  column-gap: 16px;
+  align-items: stretch;
+}
+
+.logo {
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo img { max-width: 92%; max-height: 92%; object-fit: contain; }
+
+.titulo { padding-left: 8px; align-self: center; }
+
+.titulo h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.titulo h1 strong { font-weight: 700; }
+.titulo .sep { margin: 0 14px; color: var(--rotulo); }
+.titulo .leve { font-weight: 300; }
+
+.titulo p {
+  margin: 6px 0 0;
+  color: var(--rotulo);
+  font-size: 19px;
+}
+
+.mini { padding: 10px 14px; justify-content: space-between; }
+.mini .rotulo { font-size: 14px; }
+.mini .valor { font-size: 40px; }
+.atualizado .valor { font-size: 26px; line-height: 1.15; }
+
+/* KPIs */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 16px;
+}
+
+.kpi .valor { font-size: 96px; margin: auto 0; }
+
+.secao {
+  margin: 0;
+  align-self: end;
+  color: var(--rotulo);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Faixas */
+
+.faixas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 16px;
+}
+
+.faixa .valor { font-size: 62px; margin: auto 0; }
+
+/* Top 10 */
+
+.tops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  min-height: 0;
+}
+
+.painel h3 {
+  margin: 4px 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--branco);
+}
+
+.barras {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: center;
+}
+
+.barras .nome {
+  text-align: right;
+  font-size: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+.barras .trilho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.barras .barra {
+  height: 27px;
+  background: var(--barra);
+  border-radius: 2px;
+  min-width: 2px;
+  transition: width .6s ease;
+}
+
+.barras .qtd {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vazio { color: var(--rotulo); font-size: 18px; }
+
+/* ----------------------------------------------------------
+   BARRA DE STATUS
+   ---------------------------------------------------------- */
+
+.status {
+  position: fixed;
+  right: 10px;
+  bottom: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--rotulo);
+  opacity: .55;
+  transition: opacity .3s;
+  z-index: 10;
+}
+
+.status:hover, .status.alerta { opacity: 1; }
+.status.alerta #status-texto { color: var(--ouro); }
+
+.status button {
+  background: var(--card);
+  color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+body.ocioso { cursor: none; }
+body.ocioso .status:not(.alerta) { opacity: 0; }
+
+/* ----------------------------------------------------------
+   MODO CELULAR / TELA ESTREITA
+   ---------------------------------------------------------- */
+
+body.mobile { overflow: auto; }
+
+body.mobile .stage {
+  position: static;
+  width: auto;
+  height: auto;
+  transform: none !important;
+  display: block;
+  padding: 12px 12px 56px;
+}
+
+body.mobile .stage > * { margin-bottom: 12px; }
+
+body.mobile .topo {
+  grid-template-columns: 64px 1fr 1.6fr;
+  grid-template-areas:
+    "marte titulo titulo"
+    "cli   cli    atu";
+  row-gap: 10px;
+  column-gap: 10px;
+}
+
+body.mobile .logo-marte { grid-area: marte; height: 64px; }
+body.mobile .titulo { grid-area: titulo; padding-left: 0; }
+body.mobile .titulo h1 { font-size: 22px; white-space: normal; }
+body.mobile .titulo .sep { display: none; }
+body.mobile .titulo .leve { display: block; font-size: 16px; }
+body.mobile .titulo p { font-size: 12px; }
+body.mobile .logo-simova { display: none; }
+body.mobile .clientes { grid-area: cli; }
+body.mobile .atualizado { grid-area: atu; }
+body.mobile .mini .valor { font-size: 26px; padding-top: 6px; }
+body.mobile .atualizado .valor { font-size: 17px; }
+
+body.mobile .kpis { grid-template-columns: 1fr; row-gap: 10px; }
+body.mobile .kpi .valor { font-size: 56px; padding: 14px 0 6px; }
+body.mobile .rotulo { font-size: 13px; }
+
+body.mobile .faixas { grid-template-columns: 1fr 1fr; gap: 10px; }
+body.mobile .faixa .valor { font-size: 38px; padding: 12px 0 4px; }
+body.mobile .faixa:last-child:nth-child(odd) { grid-column: span 2; }
+
+body.mobile .tops { grid-template-columns: 1fr; row-gap: 12px; }
+body.mobile .painel h3 { font-size: 15px; }
+body.mobile .barras .nome { font-size: 14px; max-width: 150px; }
+body.mobile .barras .qtd { font-size: 14px; }
+body.mobile .barras .barra { height: 18px; }
+
+body.mobile .status {
+  left: 0; right: 0; bottom: 0;
+  justify-content: flex-end;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(10, 31, 51, .92);
+  opacity: 1;
+}

@@ -1,0 +1,123 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-01T06:00:01",
+  "calculado_em": "2026-12-01T15:49:22",
+  "data_referencia": "2026-12-01",
+  "clientes": 23,
+  "instalacoes_ativas": 1713,
+  "saudaveis": 1249,
+  "pct_saudaveis": 72.9,
+  "necessitam_tratativa": 464,
+  "faixas": [
+    {
+      "chave": "d31_120",
+      "rotulo": "31 A 120 DIAS SEM COMUNICAR",
+      "qtd": 108
+    },
+    {
+      "chave": "d121_365",
+      "rotulo": "121 A 365 DIAS SEM COMUNICAR",
+      "qtd": 73
+    },
+    {
+      "chave": "mais_1_ano",
+      "rotulo": "MAIS DE 1 ANO SEM COMUNICAR",
+      "qtd": 209
+    },
+    {
+      "chave": "nunca",
+      "rotulo": "NUNCA COMUNICARAM",
+      "qtd": 71
+    },
+    {
+      "chave": "data_futura",
+      "rotulo": "DATA DE COMUNICAÇÃO FUTURA",
+      "qtd": 2
+    }
+  ],
+  "id_invalido": 1,
+  "top_clientes": [
+    {
+      "nome": "SUZANO - SILVICULTURA",
+      "qtd": 165
+    },
+    {
+      "nome": "Suzano",
+      "qtd": 66
+    },
+    {
+      "nome": "GRUPO AGIS",
+      "qtd": 50
+    },
+    {
+      "nome": "Dois A",
+      "qtd": 37
+    },
+    {
+      "nome": "Nova Agro",
+      "qtd": 30
+    },
+    {
+      "nome": "Comelli",
+      "qtd": 25
+    },
+    {
+      "nome": "BOB MULTI",
+      "qtd": 18
+    },
+    {
+      "nome": "PacoPedra",
+      "qtd": 18
+    },
+    {
+      "nome": "Tecnoterra",
+      "qtd": 14
+    },
+    {
+      "nome": "Comber",
+      "qtd": 9
+    }
+  ],
+  "top_filiais": [
+    {
+      "nome": "BA - MUCURI",
+      "qtd": 120
+    },
+    {
+      "nome": "Ferreira Guedes",
+      "qtd": 50
+    },
+    {
+      "nome": "Dois A",
+      "qtd": 37
+    },
+    {
+      "nome": "Nova Agro",
+      "qtd": 30
+    },
+    {
+      "nome": "MA",
+      "qtd": 24
+    },
+    {
+      "nome": "UNF CERRADO",
+      "qtd": 21
+    },
+    {
+      "nome": "Charles Locks",
+      "qtd": 18
+    },
+    {
+      "nome": "PacoPedra",
+      "qtd": 18
+    },
+    {
+      "nome": "MS - NOVA TJL",
+      "qtd": 15
+    },
+    {
+      "nome": "Tecnoterra",
+      "qtd": 14
+    }
+  ]
+}
