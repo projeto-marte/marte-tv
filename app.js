@@ -8,14 +8,6 @@
   var ATUALIZAR_A_CADA_MIN = 15;   // busca dados.json de novo
   var LARGURA = 1920, ALTURA = 1080;
 
-  var CORES_FAIXA = {
-    d31_120: "#F5C46A",
-    d121_365: "#F0B24A",
-    mais_1_ano: "#E58F1F",
-    nunca: "#C9D3DD",
-    data_futura: "#C9D3DD"
-  };
-
   var fmt = new Intl.NumberFormat("pt-BR");
   var stage = document.getElementById("stage");
   var statusBox = document.getElementById("status");
@@ -64,7 +56,7 @@
   function barras(container, itens) {
     container.textContent = "";
     if (!itens || !itens.length) {
-      container.appendChild(el("span", "vazio", "Nenhuma tratativa"));
+      container.appendChild(el("span", "vazio", "Sem dados"));
       return;
     }
     var max = Math.max.apply(null, itens.map(function (i) { return i.qtd; })) || 1;
@@ -85,27 +77,27 @@
     });
   }
 
+  function pct(v) {
+    return (v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  }
+
+  function texto(id, valor) {
+    document.getElementById(id).textContent = valor;
+  }
+
   function render(d) {
-    document.getElementById("v-clientes").textContent = fmt.format(d.clientes);
     var at = document.getElementById("v-atualizado");
     at.textContent = dataBR(d.atualizado_em);
     at.style.whiteSpace = "pre-line";
 
-    document.getElementById("v-ativas").textContent = fmt.format(d.instalacoes_ativas);
-    document.getElementById("v-pct").textContent =
-      d.pct_saudaveis.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
-    document.getElementById("v-tratativa").textContent = fmt.format(d.necessitam_tratativa);
+    texto("v-operacao", fmt.format(d.em_operacao || 0));
+    texto("v-pct1", pct(d.pct_ate_1_dia));
+    texto("v-pct7", pct(d.pct_ate_7_dias));
 
-    var faixas = document.getElementById("faixas");
-    faixas.textContent = "";
-    (d.faixas || []).forEach(function (f) {
-      var card = el("div", "card faixa");
-      card.appendChild(el("span", "rotulo", f.rotulo));
-      var v = el("span", "valor", fmt.format(f.qtd));
-      v.style.color = CORES_FAIXA[f.chave] || "#F1F5F9";
-      card.appendChild(v);
-      faixas.appendChild(card);
-    });
+    texto("v-clientes", fmt.format(d.clientes || 0));
+    texto("v-filiais", fmt.format(d.filiais || 0));
+    texto("v-locais", fmt.format(d.locais || 0));
+    texto("v-modulos", fmt.format(d.modulos || 0));
 
     barras(document.getElementById("top-clientes"), d.top_clientes);
     barras(document.getElementById("top-filiais"), d.top_filiais);

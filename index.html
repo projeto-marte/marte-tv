@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MARTE TV</title>
-  <meta name="description" content="MARTE | Monitoramento de Instalações em Campo">
+  <meta name="description" content="MARTE | Instalações em Operação">
   <meta name="theme-color" content="#0A1F33">
   <meta name="robots" content="noindex, nofollow">
   <link rel="manifest" href="manifest.webmanifest">
@@ -24,13 +24,8 @@
       <div class="logo logo-marte"><img src="img/marte.png" alt="MARTE"></div>
 
       <div class="titulo">
-        <h1><strong>MARTE</strong><span class="sep">|</span><span class="leve">Monitoramento de Instalações em Campo</span></h1>
-        <p>Instalações ativas de clientes (exceto internos) &nbsp;•&nbsp; Saudável = comunicou nos últimos 30 dias</p>
-      </div>
-
-      <div class="card mini clientes">
-        <span class="rotulo">CLIENTES</span>
-        <span class="valor" id="v-clientes">–</span>
+        <h1><strong>MARTE</strong><span class="sep">|</span><span class="leve">Instalações em Operação</span></h1>
+        <p>Instalações ativas de clientes que comunicaram nos últimos 30 dias</p>
       </div>
 
       <div class="card mini atualizado">
@@ -44,31 +39,48 @@
     <!-- KPIs PRINCIPAIS -->
     <section class="kpis">
       <div class="card kpi">
-        <span class="rotulo">INSTALAÇÕES ATIVAS</span>
-        <span class="valor branco" id="v-ativas">–</span>
+        <span class="rotulo">INSTALAÇÕES EM OPERAÇÃO</span>
+        <span class="valor branco" id="v-operacao">–</span>
       </div>
       <div class="card kpi">
-        <span class="rotulo">% SAUDÁVEIS (COMUNICARAM EM ATÉ 30 DIAS)</span>
-        <span class="valor azul" id="v-pct">–</span>
+        <span class="rotulo">COMUNICARAM HOJE OU ONTEM</span>
+        <span class="valor azul" id="v-pct1">–</span>
       </div>
       <div class="card kpi">
-        <span class="rotulo">NECESSITAM TRATATIVA</span>
-        <span class="valor laranja" id="v-tratativa">–</span>
+        <span class="rotulo">COMUNICARAM NOS ÚLTIMOS 7 DIAS</span>
+        <span class="valor azul" id="v-pct7">–</span>
       </div>
     </section>
 
-    <!-- COMPOSIÇÃO -->
-    <h2 class="secao">COMPOSIÇÃO DAS TRATATIVAS</h2>
-    <section class="faixas" id="faixas"></section>
+    <!-- ABRANGÊNCIA -->
+    <h2 class="secao">ABRANGÊNCIA DA OPERAÇÃO</h2>
+    <section class="abrangencia">
+      <div class="card faixa">
+        <span class="rotulo">CLIENTES ATENDIDOS</span>
+        <span class="valor branco" id="v-clientes">–</span>
+      </div>
+      <div class="card faixa">
+        <span class="rotulo">FILIAIS / PROJETOS</span>
+        <span class="valor branco" id="v-filiais">–</span>
+      </div>
+      <div class="card faixa">
+        <span class="rotulo">LOCAIS DE OPERAÇÃO</span>
+        <span class="valor branco" id="v-locais">–</span>
+      </div>
+      <div class="card faixa">
+        <span class="rotulo">MÓDULOS EM CAMPO</span>
+        <span class="valor branco" id="v-modulos">–</span>
+      </div>
+    </section>
 
     <!-- TOP 10 -->
     <section class="tops">
       <div class="card painel">
-        <h3>TOP 10 CLIENTES COM MAIS TRATATIVAS</h3>
+        <h3>TOP 10 CLIENTES POR INSTALAÇÕES EM OPERAÇÃO</h3>
         <div class="barras" id="top-clientes"></div>
       </div>
       <div class="card painel">
-        <h3>TOP 10 FILIAIS / PROJETOS COM MAIS TRATATIVAS</h3>
+        <h3>TOP 10 FILIAIS / PROJETOS POR INSTALAÇÕES EM OPERAÇÃO</h3>
         <div class="barras" id="top-filiais"></div>
       </div>
     </section>

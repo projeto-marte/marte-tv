@@ -10,7 +10,7 @@
   --branco: #F1F5F9;
   --azul: #5AA9DF;
   --laranja: #E58F1F;
-  --barra: #D9861C;
+  --barra: #5AA9DF;
   --ouro-claro: #F5C46A;
   --ouro: #F0B24A;
   --cinza: #C9D3DD;
@@ -79,7 +79,7 @@ body { overflow: hidden; }
 
 .topo {
   display: grid;
-  grid-template-columns: 112px 1fr 198px 270px 190px;
+  grid-template-columns: 112px 1fr 270px 190px;
   column-gap: 16px;
   align-items: stretch;
 }
@@ -137,11 +137,11 @@ body { overflow: hidden; }
   font-weight: 700;
 }
 
-/* Faixas */
+/* Abrangência */
 
-.faixas {
+.abrangencia {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   column-gap: 16px;
 }
 
@@ -258,7 +258,7 @@ body.mobile .topo {
   grid-template-columns: 64px 1fr 1.6fr;
   grid-template-areas:
     "marte titulo titulo"
-    "cli   cli    atu";
+    "atu   atu    atu";
   row-gap: 10px;
   column-gap: 10px;
 }
@@ -270,7 +270,6 @@ body.mobile .titulo .sep { display: none; }
 body.mobile .titulo .leve { display: block; font-size: 16px; }
 body.mobile .titulo p { font-size: 12px; }
 body.mobile .logo-simova { display: none; }
-body.mobile .clientes { grid-area: cli; }
 body.mobile .atualizado { grid-area: atu; }
 body.mobile .mini .valor { font-size: 26px; padding-top: 6px; }
 body.mobile .atualizado .valor { font-size: 17px; }
@@ -279,9 +278,8 @@ body.mobile .kpis { grid-template-columns: 1fr; row-gap: 10px; }
 body.mobile .kpi .valor { font-size: 56px; padding: 14px 0 6px; }
 body.mobile .rotulo { font-size: 13px; }
 
-body.mobile .faixas { grid-template-columns: 1fr 1fr; gap: 10px; }
+body.mobile .abrangencia { grid-template-columns: 1fr 1fr; gap: 10px; }
 body.mobile .faixa .valor { font-size: 38px; padding: 12px 0 4px; }
-body.mobile .faixa:last-child:nth-child(odd) { grid-column: span 2; }
 
 body.mobile .tops { grid-template-columns: 1fr; row-gap: 12px; }
 body.mobile .painel h3 { font-size: 15px; }

@@ -5,7 +5,7 @@
    Ao alterar index.html/app.js/app.css, aumente a VERSAO.
    ========================================================== */
 
-var VERSAO = "marte-tv-v1";
+var VERSAO = "marte-tv-v2";
 
 var ARQUIVOS_APP = [
   "./",

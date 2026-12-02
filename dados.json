@@ -1,123 +1,99 @@
 {
-  "versao": 1,
+  "versao": 2,
   "atualizado_em": "2026-12-02T06:00:01",
-  "calculado_em": "2026-12-02T06:20:05",
+  "calculado_em": "2026-12-02T09:55:41",
   "data_referencia": "2026-12-02",
-  "clientes": 23,
-  "instalacoes_ativas": 1714,
-  "saudaveis": 1256,
-  "pct_saudaveis": 73.3,
-  "necessitam_tratativa": 458,
-  "faixas": [
-    {
-      "chave": "d31_120",
-      "rotulo": "31 A 120 DIAS SEM COMUNICAR",
-      "qtd": 101
-    },
-    {
-      "chave": "d121_365",
-      "rotulo": "121 A 365 DIAS SEM COMUNICAR",
-      "qtd": 74
-    },
-    {
-      "chave": "mais_1_ano",
-      "rotulo": "MAIS DE 1 ANO SEM COMUNICAR",
-      "qtd": 209
-    },
-    {
-      "chave": "nunca",
-      "rotulo": "NUNCA COMUNICARAM",
-      "qtd": 70
-    },
-    {
-      "chave": "data_futura",
-      "rotulo": "DATA DE COMUNICAÇÃO FUTURA",
-      "qtd": 2
-    }
-  ],
-  "id_invalido": 2,
+  "em_operacao": 1256,
+  "ate_1_dia": 975,
+  "pct_ate_1_dia": 77.6,
+  "ate_7_dias": 1154,
+  "pct_ate_7_dias": 91.9,
+  "clientes": 13,
+  "filiais": 25,
+  "locais": 60,
+  "modulos": 1220,
   "top_clientes": [
     {
-      "nome": "SUZANO - SILVICULTURA",
-      "qtd": 164
-    },
-    {
       "nome": "Suzano",
-      "qtd": 63
+      "qtd": 539
     },
     {
-      "nome": "GRUPO AGIS",
-      "qtd": 50
+      "nome": "Arauco",
+      "qtd": 196
     },
     {
-      "nome": "Dois A",
-      "qtd": 37
-    },
-    {
-      "nome": "Nova Agro",
-      "qtd": 30
-    },
-    {
-      "nome": "Comelli",
-      "qtd": 25
-    },
-    {
-      "nome": "BOB MULTI",
-      "qtd": 18
+      "nome": "SUZANO - SILVICULTURA",
+      "qtd": 181
     },
     {
       "nome": "PacoPedra",
-      "qtd": 18
-    },
-    {
-      "nome": "Tecnoterra",
-      "qtd": 14
+      "qtd": 71
     },
     {
       "nome": "Comber",
-      "qtd": 9
+      "qtd": 58
+    },
+    {
+      "nome": "Dois A",
+      "qtd": 56
+    },
+    {
+      "nome": "Ecourbis",
+      "qtd": 40
+    },
+    {
+      "nome": "EGF Tratores",
+      "qtd": 34
+    },
+    {
+      "nome": "Neovia",
+      "qtd": 33
+    },
+    {
+      "nome": "Tecnoterra",
+      "qtd": 24
     }
   ],
   "top_filiais": [
     {
-      "nome": "BA - MUCURI",
-      "qtd": 120
+      "nome": "Arauco",
+      "qtd": 196
     },
     {
-      "nome": "Ferreira Guedes",
-      "qtd": 50
+      "nome": "ARAMUC",
+      "qtd": 187
     },
     {
-      "nome": "Dois A",
-      "qtd": 37
-    },
-    {
-      "nome": "Nova Agro",
-      "qtd": 30
+      "nome": "MS - New",
+      "qtd": 125
     },
     {
       "nome": "MA",
-      "qtd": 22
+      "qtd": 92
     },
     {
-      "nome": "UNF CERRADO",
-      "qtd": 20
-    },
-    {
-      "nome": "Charles Locks",
-      "qtd": 18
+      "nome": "UNF SP",
+      "qtd": 85
     },
     {
       "nome": "PacoPedra",
-      "qtd": 18
+      "qtd": 71
+    },
+    {
+      "nome": "BA - MUCURI",
+      "qtd": 57
+    },
+    {
+      "nome": "Dois A",
+      "qtd": 56
     },
     {
       "nome": "MS - NOVA TJL",
-      "qtd": 15
+      "qtd": 50
     },
     {
-      "nome": "Tecnoterra",
-      "qtd": 14
+      "nome": "Ecourbis",
+      "qtd": 40
     }
   ]
 }
