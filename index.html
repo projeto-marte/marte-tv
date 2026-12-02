@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MARTE TV">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 
@@ -52,24 +52,33 @@
       </div>
     </section>
 
-    <!-- ABRANGÊNCIA -->
-    <h2 class="secao">ABRANGÊNCIA DA OPERAÇÃO</h2>
-    <section class="abrangencia">
-      <div class="card faixa">
-        <span class="rotulo">CLIENTES ATENDIDOS</span>
-        <span class="valor branco" id="v-clientes">–</span>
+    <!-- EVOLUÇÃO + ABRANGÊNCIA -->
+    <section class="meio">
+      <div class="card painel evolucao">
+        <h3>EVOLUÇÃO DO TOTAL DE INSTALAÇÕES <span class="sub">· acumulado por ano · +N = novas no ano · * ano em curso</span></h3>
+        <div class="grafico" id="grafico-evolucao"></div>
       </div>
-      <div class="card faixa">
-        <span class="rotulo">FILIAIS / PROJETOS</span>
-        <span class="valor branco" id="v-filiais">–</span>
-      </div>
-      <div class="card faixa">
-        <span class="rotulo">LOCAIS DE OPERAÇÃO</span>
-        <span class="valor branco" id="v-locais">–</span>
-      </div>
-      <div class="card faixa">
-        <span class="rotulo">MÓDULOS EM CAMPO</span>
-        <span class="valor branco" id="v-modulos">–</span>
+
+      <div class="abrangencia-box">
+        <h2 class="secao">ABRANGÊNCIA DA OPERAÇÃO</h2>
+        <div class="abrangencia">
+          <div class="card faixa">
+            <span class="rotulo">CLIENTES ATENDIDOS</span>
+            <span class="valor branco" id="v-clientes">–</span>
+          </div>
+          <div class="card faixa">
+            <span class="rotulo">FILIAIS / PROJETOS</span>
+            <span class="valor branco" id="v-filiais">–</span>
+          </div>
+          <div class="card faixa">
+            <span class="rotulo">LOCAIS DE OPERAÇÃO</span>
+            <span class="valor branco" id="v-locais">–</span>
+          </div>
+          <div class="card faixa">
+            <span class="rotulo">MÓDULOS EM CAMPO</span>
+            <span class="valor branco" id="v-modulos">–</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -94,6 +103,6 @@
     <button id="btn-tela-cheia" title="Tela cheia">⛶</button>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

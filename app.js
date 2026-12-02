@@ -85,6 +85,65 @@
     document.getElementById(id).textContent = valor;
   }
 
+
+  /* ---------------- gráfico: evolução anual ---------------- */
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var ultimaEvolucao = null;
+
+  function svgEl(tag, attrs, texto) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+
+  // colunas = total acumulado no fim de cada ano; "+N" = novas no ano
+  function grafico(container, anos) {
+    container.textContent = "";
+    var W = container.clientWidth, H = container.clientHeight;
+    if (!W || !H) return;
+
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Evolução do total de instalações por ano" });
+    container.appendChild(svg);
+
+    anos = (anos || []).filter(function (a) { return a && a.ano != null && a.total != null; });
+    if (!anos.length) {
+      svg.appendChild(svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle", "class": "aviso" },
+        "Sem dados de evolução nesta atualização"));
+      return;
+    }
+
+    var m = { esq: 10, dir: 10, topo: 34, base: 58 };
+    var pw = W - m.esq - m.dir, ph = H - m.topo - m.base;
+    var max = Math.max.apply(null, anos.map(function (a) { return a.total; })) || 1;
+    var slot = pw / anos.length;
+    var larg = Math.min(slot * 0.62, 120);
+    var anoAtual = new Date().getFullYear();
+    var base = m.topo + ph;
+
+    svg.appendChild(svgEl("line", { x1: m.esq, x2: m.esq + pw, y1: base, y2: base, "class": "grade" }));
+
+    anos.forEach(function (a, i) {
+      var cx = m.esq + slot * i + slot / 2;
+      var h = Math.max(2, a.total / max * ph);
+      var atual = a.ano === anoAtual;
+      svg.appendChild(svgEl("rect", { x: cx - larg / 2, y: base - h, width: larg, height: h, rx: 3,
+        "class": atual ? "coluna coluna-atual" : "coluna" }));
+      svg.appendChild(svgEl("text", { x: cx, y: base - h - 10, "text-anchor": "middle", "class": "valor-coluna" },
+        fmt.format(a.total)));
+      svg.appendChild(svgEl("text", { x: cx, y: base + 24, "text-anchor": "middle", "class": "eixo-ano" },
+        String(a.ano) + (atual ? "*" : "")));
+      svg.appendChild(svgEl("text", { x: cx, y: base + 46, "text-anchor": "middle", "class": "novas" },
+        "+" + fmt.format(a.novas)));
+    });
+  }
+
+  window.addEventListener("resize", function () {
+    if (ultimaEvolucao) grafico(document.getElementById("grafico-evolucao"), ultimaEvolucao);
+  });
+
   function render(d) {
     var at = document.getElementById("v-atualizado");
     at.textContent = dataBR(d.atualizado_em);
@@ -101,6 +160,9 @@
 
     barras(document.getElementById("top-clientes"), d.top_clientes);
     barras(document.getElementById("top-filiais"), d.top_filiais);
+
+    ultimaEvolucao = d.evolucao_anual || [];
+    grafico(document.getElementById("grafico-evolucao"), ultimaEvolucao);
   }
 
   /* ---------------- dados ---------------- */

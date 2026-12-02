@@ -44,7 +44,7 @@ body { overflow: hidden; }
   padding: 18px 24px 24px;
   transform-origin: 0 0;
   display: grid;
-  grid-template-rows: 96px 190px 30px 150px 1fr;
+  grid-template-rows: 96px 170px 280px 1fr;
   row-gap: 20px;
 }
 
@@ -127,7 +127,7 @@ body { overflow: hidden; }
   column-gap: 16px;
 }
 
-.kpi .valor { font-size: 96px; margin: auto 0; }
+.kpi .valor { font-size: 92px; margin: auto 0; }
 
 .secao {
   margin: 0;
@@ -137,15 +137,47 @@ body { overflow: hidden; }
   font-weight: 700;
 }
 
-/* Abrangência */
+/* Evolução + abrangência */
+
+.meio {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  column-gap: 16px;
+  min-height: 0;
+}
+
+.evolucao { padding-bottom: 10px; min-height: 0; }
+.evolucao h3 { margin-bottom: 4px; }
+.evolucao .sub { color: var(--rotulo); font-weight: 600; font-size: 16px; margin-left: 8px; }
+
+.grafico { flex: 1; min-height: 0; position: relative; }
+.grafico svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.grafico .grade { stroke: var(--borda); stroke-width: 1; }
+.grafico .coluna { fill: var(--azul); }
+.grafico .coluna-atual { fill: var(--azul); opacity: .75; }
+.grafico .valor-coluna { fill: var(--branco); font-size: 22px; font-weight: 700; font-family: var(--fonte); font-variant-numeric: tabular-nums; }
+.grafico .eixo-ano { fill: var(--branco); font-size: 18px; font-weight: 600; font-family: var(--fonte); }
+.grafico .novas { fill: var(--rotulo); font-size: 16px; font-family: var(--fonte); }
+.grafico .aviso { fill: var(--rotulo); font-size: 18px; font-family: var(--fonte); }
+
+.abrangencia-box {
+  display: grid;
+  grid-template-rows: 24px 1fr;
+  row-gap: 10px;
+  min-height: 0;
+}
 
 .abrangencia {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
 }
 
-.faixa .valor { font-size: 62px; margin: auto 0; }
+.faixa { padding: 14px 18px; }
+.faixa .rotulo { font-size: 15px; }
+.faixa .valor { font-size: 54px; margin: auto 0; }
 
 /* Top 10 */
 
@@ -157,7 +189,7 @@ body { overflow: hidden; }
 }
 
 .painel h3 {
-  margin: 4px 0 18px;
+  margin: 2px 0 12px;
   font-size: 20px;
   font-weight: 700;
   color: var(--branco);
@@ -167,7 +199,7 @@ body { overflow: hidden; }
   display: grid;
   grid-template-columns: max-content 1fr;
   column-gap: 12px;
-  row-gap: 10px;
+  row-gap: 7px;
   align-items: center;
 }
 
@@ -188,7 +220,7 @@ body { overflow: hidden; }
 }
 
 .barras .barra {
-  height: 27px;
+  height: 25px;
   background: var(--barra);
   border-radius: 2px;
   min-width: 2px;
@@ -278,6 +310,15 @@ body.mobile .kpis { grid-template-columns: 1fr; row-gap: 10px; }
 body.mobile .kpi .valor { font-size: 56px; padding: 14px 0 6px; }
 body.mobile .rotulo { font-size: 13px; }
 
+body.mobile .meio { display: block; }
+body.mobile .evolucao { margin-bottom: 12px; }
+body.mobile .evolucao .sub { display: block; margin: 4px 0 0; font-size: 12px; }
+body.mobile .grafico { height: 220px; flex: none; }
+body.mobile .grafico .valor-coluna { font-size: 13px; }
+body.mobile .grafico .eixo-ano { font-size: 12px; }
+body.mobile .grafico .novas { font-size: 11px; }
+body.mobile .abrangencia-box { display: block; }
+body.mobile .abrangencia-box .secao { margin-bottom: 8px; }
 body.mobile .abrangencia { grid-template-columns: 1fr 1fr; gap: 10px; }
 body.mobile .faixa .valor { font-size: 38px; padding: 12px 0 4px; }
 

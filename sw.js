@@ -1,11 +1,13 @@
 /* ==========================================================
    MARTE TV - service worker
-   - Arquivos do app: cache primeiro (abre rápido e offline)
-   - dados.json: rede primeiro; sem rede, usa a última cópia
+   - Tudo: rede primeiro (sempre a versão publicada mais recente);
+     sem rede, usa a última cópia salva (funciona offline)
+   - Na instalação ignora o cache do navegador (cache: "reload"),
+     para nunca misturar arquivos novos com antigos
    Ao alterar index.html/app.js/app.css, aumente a VERSAO.
    ========================================================== */
 
-var VERSAO = "marte-tv-v2";
+var VERSAO = "marte-tv-v4";
 
 var ARQUIVOS_APP = [
   "./",
@@ -23,7 +25,11 @@ var ARQUIVOS_APP = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(VERSAO)
-      .then(function (cache) { return cache.addAll(ARQUIVOS_APP); })
+      .then(function (cache) {
+        return cache.addAll(ARQUIVOS_APP.map(function (u) {
+          return new Request(u, { cache: "reload" });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -71,17 +77,18 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // ---- demais arquivos: cache primeiro, atualiza em segundo plano ----
+  // ---- demais arquivos: rede primeiro, cópia salva como reserva ----
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (salvo) {
-      var daRede = fetch(req).then(function (resp) {
-        if (resp.ok) {
-          var copia = resp.clone();
-          caches.open(VERSAO).then(function (c) { c.put(req, copia); });
-        }
-        return resp;
-      }).catch(function () { return salvo; });
-      return salvo || daRede;
+    fetch(req.url, { cache: "no-cache" }).then(function (resp) {
+      if (resp.ok) {
+        var copia = resp.clone();
+        caches.open(VERSAO).then(function (c) { c.put(req, copia); });
+      }
+      return resp;
+    }).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (salvo) {
+        return salvo || Response.error();
+      });
     })
   );
 });
