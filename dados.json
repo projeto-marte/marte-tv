@@ -1,23 +1,23 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-01T06:00:01",
-  "calculado_em": "2026-12-01T15:49:22",
-  "data_referencia": "2026-12-01",
+  "atualizado_em": "2026-12-02T06:00:01",
+  "calculado_em": "2026-12-02T06:20:05",
+  "data_referencia": "2026-12-02",
   "clientes": 23,
-  "instalacoes_ativas": 1713,
-  "saudaveis": 1249,
-  "pct_saudaveis": 72.9,
-  "necessitam_tratativa": 464,
+  "instalacoes_ativas": 1714,
+  "saudaveis": 1256,
+  "pct_saudaveis": 73.3,
+  "necessitam_tratativa": 458,
   "faixas": [
     {
       "chave": "d31_120",
       "rotulo": "31 A 120 DIAS SEM COMUNICAR",
-      "qtd": 108
+      "qtd": 101
     },
     {
       "chave": "d121_365",
       "rotulo": "121 A 365 DIAS SEM COMUNICAR",
-      "qtd": 73
+      "qtd": 74
     },
     {
       "chave": "mais_1_ano",
@@ -27,7 +27,7 @@
     {
       "chave": "nunca",
       "rotulo": "NUNCA COMUNICARAM",
-      "qtd": 71
+      "qtd": 70
     },
     {
       "chave": "data_futura",
@@ -35,15 +35,15 @@
       "qtd": 2
     }
   ],
-  "id_invalido": 1,
+  "id_invalido": 2,
   "top_clientes": [
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 165
+      "qtd": 164
     },
     {
       "nome": "Suzano",
-      "qtd": 66
+      "qtd": 63
     },
     {
       "nome": "GRUPO AGIS",
@@ -97,11 +97,11 @@
     },
     {
       "nome": "MA",
-      "qtd": 24
+      "qtd": 22
     },
     {
       "nome": "UNF CERRADO",
-      "qtd": 21
+      "qtd": 20
     },
     {
       "nome": "Charles Locks",
