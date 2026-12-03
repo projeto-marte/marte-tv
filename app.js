@@ -172,6 +172,28 @@
     statusBox.classList.toggle("alerta", !!alerta);
   }
 
+  // "2026-12-03" do dia de hoje, no horario do aparelho
+  function hojeISO(deslocDias) {
+    var d = new Date();
+    d.setDate(d.getDate() + (deslocDias || 0));
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  // Dados velhos: de antes de ontem, ou de ontem depois das 08:00
+  // (a atualizacao do dia roda a partir das 06:20)
+  function dadosAtrasados(d) {
+    var ref = d.data_referencia;
+    if (!ref) return false;
+    if (ref < hojeISO(-1)) return true;
+    return ref < hojeISO(0) && new Date().getHours() >= 8;
+  }
+
+  function dataCurta(iso) {
+    var p = String(iso).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] : iso;
+  }
+
   function horaAgora() {
     return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   }
@@ -188,13 +210,17 @@
         render(res.d);
         if (res.doCache || !navigator.onLine) {
           setStatus("Sem conexão – exibindo últimos dados salvos", true);
+        } else if (dadosAtrasados(res.d)) {
+          setStatus("Dados de " + dataCurta(res.d.data_referencia) +
+            " – aguardando a atualização de hoje (verificado às " + horaAgora() + ")", true);
         } else {
           setStatus("Verificado às " + horaAgora());
         }
       })
       .catch(function (e) {
         setStatus("Não foi possível carregar os dados (" + e.message + ")", true);
-      });
+      })
+      .then(procurarNovaVersao);
   }
 
   carregar();
@@ -224,6 +250,16 @@
 
   /* ---------------- PWA: instalação e service worker ---------------- */
 
+  // A TV fica dias sem recarregar a página; o navegador só procura uma
+  // versão nova do app quando a página é aberta. Por isso, a cada busca
+  // de dados (15 min) pedimos ao service worker que confira o sw.js
+  // publicado. Se mudou, ele instala e a página recarrega sozinha.
+  var registroSW = null;
+
+  function procurarNovaVersao() {
+    if (registroSW) registroSW.update().catch(function () { /* sem rede */ });
+  }
+
   var pedidoInstalacao = null;
   var btnInstalar = document.getElementById("btn-instalar");
 
@@ -247,6 +283,7 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").then(function (reg) {
+        registroSW = reg;
         // Nova versão do app publicada: recarrega uma vez
         reg.addEventListener("updatefound", function () {
           var novo = reg.installing;
