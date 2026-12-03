@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-02T06:00:01",
-  "calculado_em": "2026-12-02T13:52:40",
-  "data_referencia": "2026-12-02",
-  "em_operacao": 1256,
-  "ate_1_dia": 975,
-  "pct_ate_1_dia": 77.6,
-  "ate_7_dias": 1154,
-  "pct_ate_7_dias": 91.9,
+  "atualizado_em": "2026-12-03T06:00:02",
+  "calculado_em": "2026-12-03T07:09:01",
+  "data_referencia": "2026-12-03",
+  "em_operacao": 1253,
+  "ate_1_dia": 1003,
+  "pct_ate_1_dia": 80.0,
+  "ate_7_dias": 1155,
+  "pct_ate_7_dias": 92.2,
   "clientes": 13,
   "filiais": 25,
   "locais": 60,
-  "modulos": 1220,
+  "modulos": 1216,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 539
+      "qtd": 536
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 181
+      "qtd": 182
     },
     {
       "nome": "PacoPedra",
@@ -39,7 +39,7 @@
     },
     {
       "nome": "Ecourbis",
-      "qtd": 40
+      "qtd": 39
     },
     {
       "nome": "EGF Tratores",
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 187
+      "qtd": 186
     },
     {
       "nome": "MS - New",
@@ -69,7 +69,7 @@
     },
     {
       "nome": "MA",
-      "qtd": 92
+      "qtd": 93
     },
     {
       "nome": "UNF SP",
@@ -89,10 +89,10 @@
     },
     {
       "nome": "MS - NOVA TJL",
-      "qtd": 50
+      "qtd": 51
     },
     {
-      "nome": "Ecourbis",
+      "nome": "UNF CERRADO",
       "qtd": 40
     }
   ],
