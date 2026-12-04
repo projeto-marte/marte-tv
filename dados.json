@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-03T06:00:02",
-  "calculado_em": "2026-12-03T12:20:05",
-  "data_referencia": "2026-12-03",
-  "em_operacao": 1253,
-  "ate_1_dia": 1003,
-  "pct_ate_1_dia": 80.0,
-  "ate_7_dias": 1155,
-  "pct_ate_7_dias": 92.2,
+  "atualizado_em": "2026-12-04T06:00:01",
+  "calculado_em": "2026-12-04T08:20:05",
+  "data_referencia": "2026-12-04",
+  "em_operacao": 1257,
+  "ate_1_dia": 1013,
+  "pct_ate_1_dia": 80.6,
+  "ate_7_dias": 1162,
+  "pct_ate_7_dias": 92.4,
   "clientes": 13,
   "filiais": 25,
   "locais": 60,
-  "modulos": 1216,
+  "modulos": 1220,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 536
+      "qtd": 537
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 182
+      "qtd": 185
     },
     {
       "nome": "PacoPedra",
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 186
+      "qtd": 187
     },
     {
       "nome": "MS - New",
@@ -81,7 +81,7 @@
     },
     {
       "nome": "BA - MUCURI",
-      "qtd": 57
+      "qtd": 59
     },
     {
       "nome": "Dois A",
@@ -93,7 +93,7 @@
     },
     {
       "nome": "UNF CERRADO",
-      "qtd": 40
+      "qtd": 41
     }
   ],
   "evolucao_anual": [
