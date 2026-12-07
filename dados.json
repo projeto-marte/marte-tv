@@ -1,7 +1,7 @@
 {
   "versao": 3,
   "atualizado_em": "2026-12-07T06:00:01",
-  "calculado_em": "2026-12-07T14:08:05",
+  "calculado_em": "2026-12-07T14:21:38",
   "data_referencia": "2026-12-07",
   "em_operacao": 1238,
   "ate_1_dia": 630,
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 1026,
-      "total": 2043
+      "novas": 1027,
+      "total": 2044
     }
   ]
 }
