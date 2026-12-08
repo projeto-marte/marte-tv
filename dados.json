@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-07T06:00:01",
-  "calculado_em": "2026-12-07T17:36:30",
-  "data_referencia": "2026-12-07",
+  "atualizado_em": "2026-12-08T06:00:01",
+  "calculado_em": "2026-12-08T09:20:06",
+  "data_referencia": "2026-12-08",
   "em_operacao": 1238,
-  "ate_1_dia": 630,
-  "pct_ate_1_dia": 50.9,
-  "ate_7_dias": 1147,
-  "pct_ate_7_dias": 92.6,
+  "ate_1_dia": 865,
+  "pct_ate_1_dia": 69.9,
+  "ate_7_dias": 1144,
+  "pct_ate_7_dias": 92.4,
   "clientes": 13,
   "filiais": 25,
   "locais": 58,
-  "modulos": 1203,
+  "modulos": 1204,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 522
+      "qtd": 525
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 183
+      "qtd": 180
     },
     {
       "nome": "PacoPedra",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 55
+      "qtd": 54
     },
     {
       "nome": "Ecourbis",
@@ -43,7 +43,7 @@
     },
     {
       "nome": "EGF Tratores",
-      "qtd": 34
+      "qtd": 35
     },
     {
       "nome": "Neovia",
@@ -61,11 +61,11 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 185
+      "qtd": 189
     },
     {
       "nome": "MS - New",
-      "qtd": 126
+      "qtd": 125
     },
     {
       "nome": "MA",
@@ -85,15 +85,15 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 55
+      "qtd": 54
     },
     {
       "nome": "MS - NOVA TJL",
-      "qtd": 50
+      "qtd": 48
     },
     {
       "nome": "UNF CERRADO",
-      "qtd": 41
+      "qtd": 40
     }
   ],
   "evolucao_anual": [
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 1030,
-      "total": 2047
+      "novas": 1031,
+      "total": 2048
     }
   ]
 }
