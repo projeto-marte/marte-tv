@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-08T06:00:01",
-  "calculado_em": "2026-12-08T11:20:05",
-  "data_referencia": "2026-12-08",
-  "em_operacao": 1238,
-  "ate_1_dia": 865,
-  "pct_ate_1_dia": 69.9,
-  "ate_7_dias": 1144,
+  "atualizado_em": "2026-12-09T06:00:01",
+  "calculado_em": "2026-12-09T09:20:12",
+  "data_referencia": "2026-12-09",
+  "em_operacao": 1242,
+  "ate_1_dia": 955,
+  "pct_ate_1_dia": 76.9,
+  "ate_7_dias": 1147,
   "pct_ate_7_dias": 92.4,
-  "clientes": 13,
-  "filiais": 25,
-  "locais": 58,
-  "modulos": 1204,
+  "clientes": 14,
+  "filiais": 26,
+  "locais": 59,
+  "modulos": 1208,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 525
+      "qtd": 527
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 180
+      "qtd": 177
     },
     {
       "nome": "PacoPedra",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 54
+      "qtd": 55
     },
     {
       "nome": "Ecourbis",
@@ -69,11 +69,11 @@
     },
     {
       "nome": "MA",
-      "qtd": 91
+      "qtd": 92
     },
     {
       "nome": "UNF SP",
-      "qtd": 85
+      "qtd": 86
     },
     {
       "nome": "PacoPedra",
@@ -81,15 +81,15 @@
     },
     {
       "nome": "BA - MUCURI",
-      "qtd": 58
+      "qtd": 59
     },
     {
       "nome": "Dois A",
-      "qtd": 54
+      "qtd": 55
     },
     {
       "nome": "MS - NOVA TJL",
-      "qtd": 48
+      "qtd": 44
     },
     {
       "nome": "UNF CERRADO",
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 1033,
-      "total": 2050
+      "novas": 1034,
+      "total": 2051
     }
   ]
 }
