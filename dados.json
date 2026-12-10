@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-09T06:00:01",
-  "calculado_em": "2026-12-09T09:20:12",
-  "data_referencia": "2026-12-09",
-  "em_operacao": 1242,
-  "ate_1_dia": 955,
-  "pct_ate_1_dia": 76.9,
-  "ate_7_dias": 1147,
-  "pct_ate_7_dias": 92.4,
+  "atualizado_em": "2026-12-10T06:00:01",
+  "calculado_em": "2026-12-10T08:20:06",
+  "data_referencia": "2026-12-10",
+  "em_operacao": 1235,
+  "ate_1_dia": 966,
+  "pct_ate_1_dia": 78.2,
+  "ate_7_dias": 1138,
+  "pct_ate_7_dias": 92.1,
   "clientes": 14,
   "filiais": 26,
-  "locais": 59,
-  "modulos": 1208,
+  "locais": 58,
+  "modulos": 1201,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 527
+      "qtd": 521
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 177
+      "qtd": 176
     },
     {
       "nome": "PacoPedra",
@@ -51,7 +51,7 @@
     },
     {
       "nome": "Tecnoterra",
-      "qtd": 23
+      "qtd": 22
     }
   ],
   "top_filiais": [
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 189
+      "qtd": 191
     },
     {
       "nome": "MS - New",
@@ -69,7 +69,7 @@
     },
     {
       "nome": "MA",
-      "qtd": 92
+      "qtd": 91
     },
     {
       "nome": "UNF SP",
