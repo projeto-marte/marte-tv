@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-10T10:13:20",
-  "calculado_em": "2026-12-10T12:20:04",
-  "data_referencia": "2026-12-10",
-  "em_operacao": 1233,
-  "ate_1_dia": 995,
-  "pct_ate_1_dia": 80.7,
-  "ate_7_dias": 1140,
-  "pct_ate_7_dias": 92.5,
+  "atualizado_em": "2026-12-11T06:00:01",
+  "calculado_em": "2026-12-11T07:49:38",
+  "data_referencia": "2026-12-11",
+  "em_operacao": 1242,
+  "ate_1_dia": 983,
+  "pct_ate_1_dia": 79.1,
+  "ate_7_dias": 1142,
+  "pct_ate_7_dias": 91.9,
   "clientes": 13,
   "filiais": 25,
-  "locais": 57,
-  "modulos": 1199,
+  "locais": 58,
+  "modulos": 1208,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 521
+      "qtd": 527
     },
     {
       "nome": "Arauco",
@@ -30,12 +30,12 @@
       "qtd": 72
     },
     {
-      "nome": "Comber",
-      "qtd": 57
+      "nome": "Dois A",
+      "qtd": 58
     },
     {
-      "nome": "Dois A",
-      "qtd": 55
+      "nome": "Comber",
+      "qtd": 57
     },
     {
       "nome": "Ecourbis",
@@ -85,7 +85,7 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 55
+      "qtd": 58
     },
     {
       "nome": "MS - NOVA TJL",
