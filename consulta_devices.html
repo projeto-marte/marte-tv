@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta MARTE Devices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .atualizado-em {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .btn-refresh {
+            background: #0066cc;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-refresh:hover {
+            background: #0052a3;
+            transform: translateY(-1px);
+        }
+
+        .btn-refresh:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .filters-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group input,
+        .filter-group select,
+        .filter-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-group textarea {
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus,
+        .filter-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: #f8f9ff;
+        }
+
+        .filter-group input::placeholder,
+        .filter-group textarea::placeholder {
+            color: #adb5bd;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-search {
+            background: #667eea;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-search:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-list {
+            background: #28a745;
+        }
+
+        .btn-list:hover {
+            background: #218838;
+        }
+
+        .btn-clear {
+            background: #e9ecef;
+            color: #495057;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-clear:hover {
+            background: #dee2e6;
+        }
+
+        .selection-toolbar {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ffc107;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .selection-toolbar.active {
+            display: flex;
+        }
+
+        .selection-count {
+            font-weight: 600;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .btn-generate {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-generate:hover {
+            background: #218838;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .selection-toolbar .btn-clear {
+            flex: 0 0 auto;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            max-height: 260px;
+            overflow-y: auto;
+            width: 100%;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            top: 100%;
+        }
+
+        .autocomplete-list.active {
+            display: block;
+        }
+
+        .autocomplete-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .autocomplete-item:hover {
+            background: #f8f9fa;
+        }
+
+        .autocomplete-item .qtd {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .results-info {
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .results-info strong {
+            color: #333;
+            font-size: 15px;
+        }
+
+        .results-info .alerta {
+            color: #d32f2f;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        thead th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #dee2e6;
+            transition: background-color 0.15s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9ff;
+        }
+
+        tbody td {
+            padding: 12px 15px;
+            color: #333;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        .serial-cell {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .checkbox-cell {
+            width: 40px;
+            text-align: center;
+        }
+
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-cliente {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-projeto {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .sql-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            border: 1px solid #3e3e42;
+            display: none;
+        }
+
+        .sql-output.active {
+            display: block;
+        }
+
+        .sql-output pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .sql-header {
+            color: #ce9178;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .btn-copy {
+            background: #0066cc;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-copy:hover {
+            background: #0052a3;
+        }
+
+        .lista-resultado {
+            display: none;
+            margin-bottom: 25px;
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffc107;
+        }
+
+        .lista-resultado.active {
+            display: block;
+        }
+
+        .lista-resultado h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .lista-encontrados {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .lista-encontrados span.obs {
+            color: #666;
+            font-weight: normal;
+            font-size: 13px;
+        }
+
+        .lista-nao-encontrados {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .lista-nao-encontrados h4 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+
+        #naoEncontradosList {
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .tela-senha {
+            max-width: 420px;
+            margin: 40px auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .tela-senha h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .tela-senha p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .tela-senha input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .tela-senha input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .tela-senha .btn-search {
+            width: 100%;
+        }
+
+        .tela-senha .erro-senha {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 18px;
+        }
+
+        .btn-sair {
+            background: #e9ecef;
+            color: #495057;
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+
+        .btn-sair:hover {
+            background: #dee2e6;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-info">
+                <h1>Consulta MARTE Devices</h1>
+                <p>Busque modulos por SERIAL ou ID MARTE • Filtre por Cliente e Projeto • Gere Padrao SAAM</p>
+            </div>
+            <div class="header-controls">
+                <span class="atualizado-em" id="atualizadoEm"></span>
+                <button class="btn-refresh" id="btnRefresh" onclick="atualizarDados()" title="Atualizar dados" style="display: none;">🔄 Atualizar</button>
+                <button class="btn-sair" id="btnSair" onclick="sair()" title="Sair" style="display: none;">🔒 Sair</button>
+            </div>
+        </div>
+
+        <div class="tela-senha" id="telaSenha">
+            <h2>🔒 Acesso restrito</h2>
+            <p>Digite a senha da equipe para abrir a consulta.</p>
+            <input type="password" id="campoSenha" placeholder="Senha" autocomplete="current-password" />
+            <button class="btn-search" id="btnEntrar" onclick="entrar()">Entrar</button>
+            <div class="erro-senha" id="erroSenha"></div>
+        </div>
+
+        <div id="conteudo" style="display: none;">
+
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="searchSerial">Buscar por SERIAL</label>
+                    <input type="text" id="searchSerial" placeholder="Ex: 20F76138" autocomplete="off" />
+                </div>
+
+                <div class="filter-group">
+                    <label for="searchIdMarte">Buscar por ID MARTE</label>
+                    <input type="text" id="searchIdMarte" placeholder="Ex: 6138" autocomplete="off" />
+                </div>
+
+                <div class="filter-group" style="grid-column: 1 / -1;">
+                    <label for="searchMultipleSerial">Buscar MÚLTIPLOS SERIALs (um por linha)</label>
+                    <textarea id="searchMultipleSerial" placeholder="Cole SERIALs aqui (um por linha):&#10;20F76138&#10;20F76139&#10;20F76140"></textarea>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterCliente">Filtrar por CLIENTE</label>
+                    <input type="text" id="filterCliente" placeholder="Clique para ver a lista ou digite..." autocomplete="off" />
+                    <div id="clienteList" class="autocomplete-list"></div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterProjeto">Filtrar por PROJETO</label>
+                    <input type="text" id="filterProjeto" placeholder="Clique para ver a lista ou digite..." autocomplete="off" />
+                    <div id="projetoList" class="autocomplete-list"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-search" onclick="filtrarDados()">Buscar</button>
+                <button class="btn-clear" onclick="limparFiltros()">Limpar Filtros</button>
+                <button class="btn-search btn-list" onclick="buscarMultiplosSerial()">🔍 Buscar Lista de SERIALs</button>
+            </div>
+        </div>
+
+        <div class="selection-toolbar" id="selectionToolbar">
+            <span class="selection-count" id="selectionCount"></span>
+            <button class="btn-generate" onclick="gerarSqlSaam()">Gerar Padrao SAAM</button>
+            <button class="btn-clear" onclick="limparSelecao()">Limpar Selecao</button>
+        </div>
+
+        <div class="sql-output" id="sqlOutput">
+            <div class="sql-header" id="sqlHeader">Padrao SAAM:</div>
+            <pre id="sqlContent"></pre>
+            <button class="btn-copy" onclick="copiarSql()">Copiar Padrao</button>
+        </div>
+
+        <div class="lista-resultado" id="multipleResultsSection">
+            <h3>📊 Resultado da Busca por Lista</h3>
+            <div class="lista-encontrados">
+                ✅ ENCONTRADOS: <span id="countEncontrados">0</span>
+                <span class="obs">— listados na tabela abaixo</span>
+            </div>
+            <div class="lista-nao-encontrados">
+                <h4>❌ NÃO ENCONTRADOS (<span id="countNaoEncontrados">0</span>)</h4>
+                <div id="naoEncontradosList"></div>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <strong id="countResults">Carregando dados...</strong>
+        </div>
+
+        <div class="table-wrapper" id="tableWrapper">
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th class="checkbox-cell"><input type="checkbox" id="selectAllCheckbox" onchange="selecionarTodos(this.checked)" title="Selecionar todos" /></th>
+                        <th>SERIAL</th>
+                        <th>ID MARTE</th>
+                        <th>NUM_PORTA</th>
+                        <th>CLIENTE</th>
+                        <th>PROJETO</th>
+                        <th>HOST</th>
+                        <th>DATABASE_INSTANCE</th>
+                        <th>DATABASE_NAME</th>
+                        <th>HW_MODEL</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <p id="emptyMsg">Nenhum resultado encontrado</p>
+            <p style="font-size: 12px; color: #ccc;">Tente ajustar seus filtros de busca</p>
+        </div>
+
+        <div class="footer">
+            <p>Dashboard 100% read-only • Clique em Atualizar para sincronizar os dados</p>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonte: dados_devices.enc.json (gerado por gerar_dados_devices.py a partir de marte_devices)
+        // O arquivo e criptografado (AES-256-GCM + PBKDF2-SHA256) e so abre com a senha da equipe.
+        // CLIENTE = PROJECT | PROJETO = TXT_OBS
+        const ARQUIVO_DADOS = 'dados_devices.enc.json';
+        let senhaAtual = '';
+        let dados = [];            // todos os registros
+        let dadosFiltrados = [];   // registros mostrados na tabela
+        let clientesUnicos = [];   // [{valor, qtd}]
+        let projetosUnicos = [];
+
+        // ---------- utilitarios ----------
+        function txt(v) {
+            return (v === null || v === undefined) ? '' : String(v).trim();
+        }
+
+        function esc(v) {
+            return txt(v)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normSerial(v) {
+            return txt(v).toUpperCase().replace(/\s+/g, '');
+        }
+
+        // ID MARTE: "0296" e "296" sao o mesmo modulo
+        function normId(v) {
+            const s = txt(v);
+            return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s.toUpperCase();
+        }
+
+        // ---------- carga dos dados ----------
+        function base64ParaBytes(s) {
+            return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+        }
+
+        class SenhaIncorreta extends Error {}
+
+        async function decifrar(pacote, senha) {
+            const material = await crypto.subtle.importKey(
+                'raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+            const chave = await crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: base64ParaBytes(pacote.sal), iterations: pacote.iteracoes, hash: 'SHA-256' },
+                material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+            let comprimido;
+            try {
+                comprimido = await crypto.subtle.decrypt(
+                    { name: 'AES-GCM', iv: base64ParaBytes(pacote.iv) }, chave, base64ParaBytes(pacote.dados));
+            } catch (e) {
+                throw new SenhaIncorreta('Senha incorreta');
+            }
+            const fluxo = new Blob([comprimido]).stream().pipeThrough(new DecompressionStream('gzip'));
+            return JSON.parse(await new Response(fluxo).text());
+        }
+
+        async function carregarDadosJSON(senha) {
+            if (!window.crypto || !crypto.subtle) {
+                throw new Error('abra a página pelo link do site ou por http://localhost:8765/consulta_devices.html');
+            }
+            const response = await fetch(ARQUIVO_DADOS, { cache: 'no-store' });
+            if (!response.ok) {
+                throw new Error('arquivo de dados não encontrado (HTTP ' + response.status + ')');
+            }
+            const json = await decifrar(await response.json(), senha);
+            const lista = json.dados || [];
+
+            dados = lista.map(item => ({
+                serial: normSerial(item.SERIAL),
+                id_marte: txt(item.NUM_MODULO),
+                num_porta: txt(item.NUM_PORTA),
+                cliente: txt(item.CLIENTE),
+                projeto: txt(item.DESCRICAO),
+                host: txt(item.HOST),
+                db_instance: txt(item.DB_INSTANCE),
+                db_name: txt(item.DB_NAME),
+                hw_model: txt(item.HW_MODEL)
+            }));
+
+            const quando = json.atualizado_em ? new Date(json.atualizado_em) : null;
+            document.getElementById('atualizadoEm').textContent =
+                quando && !isNaN(quando) ? 'Dados de ' + quando.toLocaleString('pt-BR') : '';
+        }
+
+        // ---------- senha ----------
+        function guardarSenha(s) {
+            try { sessionStorage.setItem('marte_devices_senha', s); } catch (e) { }
+        }
+
+        function lerSenhaGuardada() {
+            try { return sessionStorage.getItem('marte_devices_senha') || ''; } catch (e) { return ''; }
+        }
+
+        function mostrarTelaSenha(mensagem) {
+            document.getElementById('conteudo').style.display = 'none';
+            document.getElementById('btnRefresh').style.display = 'none';
+            document.getElementById('btnSair').style.display = 'none';
+            document.getElementById('telaSenha').style.display = 'block';
+            document.getElementById('erroSenha').textContent = mensagem || '';
+            const campo = document.getElementById('campoSenha');
+            campo.value = '';
+            campo.focus();
+        }
+
+        function mostrarConteudo() {
+            document.getElementById('telaSenha').style.display = 'none';
+            document.getElementById('conteudo').style.display = 'block';
+            document.getElementById('btnRefresh').style.display = '';
+            document.getElementById('btnSair').style.display = '';
+        }
+
+        async function entrar(senhaGuardada) {
+            const senha = senhaGuardada || document.getElementById('campoSenha').value;
+            if (!senha) {
+                document.getElementById('erroSenha').textContent = 'Digite a senha.';
+                return;
+            }
+            const btn = document.getElementById('btnEntrar');
+            btn.disabled = true;
+            btn.textContent = 'Abrindo...';
+            document.getElementById('erroSenha').textContent = '';
+            try {
+                await carregarDadosJSON(senha);
+                senhaAtual = senha;
+                guardarSenha(senha);
+                mostrarConteudo();
+                carregarFiltros();
+                filtrarDados();
+            } catch (erro) {
+                console.error(erro);
+                guardarSenha('');
+                mostrarTelaSenha(erro instanceof SenhaIncorreta
+                    ? (senhaGuardada ? 'A senha mudou. Digite a nova senha.' : 'Senha incorreta.')
+                    : 'Erro ao carregar os dados: ' + erro.message);
+            }
+            btn.disabled = false;
+            btn.textContent = 'Entrar';
+        }
+
+        function sair() {
+            guardarSenha('');
+            senhaAtual = '';
+            dados = [];
+            dadosFiltrados = [];
+            document.getElementById('tableBody').innerHTML = '';
+            document.getElementById('atualizadoEm').textContent = '';
+            mostrarTelaSenha('');
+        }
+
+        async function atualizarDados() {
+            const btn = document.getElementById('btnRefresh');
+            btn.disabled = true;
+            try {
+                await carregarDadosJSON(senhaAtual);
+                carregarFiltros();
+                if (document.getElementById('multipleResultsSection').classList.contains('active')) {
+                    buscarMultiplosSerial();
+                } else {
+                    filtrarDados();
+                }
+            } catch (erro) {
+                console.error(erro);
+                if (erro instanceof SenhaIncorreta) {
+                    sair();
+                    document.getElementById('erroSenha').textContent = 'A senha mudou. Digite a nova senha.';
+                } else {
+                    alert('Erro ao atualizar os dados: ' + erro.message);
+                }
+            }
+            btn.disabled = false;
+        }
+
+        // ---------- autocomplete CLIENTE / PROJETO ----------
+        function contarValores(campo) {
+            const mapa = new Map();
+            dados.forEach(d => {
+                const v = d[campo];
+                if (v) mapa.set(v, (mapa.get(v) || 0) + 1);
+            });
+            return [...mapa.entries()]
+                .map(([valor, qtd]) => ({ valor, qtd }))
+                .sort((a, b) => a.valor.localeCompare(b.valor, 'pt-BR'));
+        }
+
+        function carregarFiltros() {
+            clientesUnicos = contarValores('cliente');
+            projetosUnicos = contarValores('projeto');
+        }
+
+        function configurarAutocomplete() {
+            const pares = [
+                ['filterCliente', 'clienteList', () => clientesUnicos],
+                ['filterProjeto', 'projetoList', () => projetosUnicos]
+            ];
+
+            pares.forEach(([inputId, listId, lista]) => {
+                const input = document.getElementById(inputId);
+                const container = document.getElementById(listId);
+                const abrir = () => {
+                    // fecha a outra lista
+                    document.querySelectorAll('.autocomplete-list').forEach(l => {
+                        if (l !== container) l.classList.remove('active');
+                    });
+                    mostrarAutocomplete(input, lista(), container);
+                };
+                input.addEventListener('focus', abrir);
+                input.addEventListener('click', abrir);
+                input.addEventListener('input', abrir);
+                input.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') container.classList.remove('active');
+                    if (e.key === 'Enter') {
+                        container.classList.remove('active');
+                        filtrarDados();
+                    }
+                });
+                input.addEventListener('blur', () => {
+                    setTimeout(() => container.classList.remove('active'), 150);
+                });
+            });
+
+            document.addEventListener('click', e => {
+                if (!e.target.closest('.filter-group')) {
+                    document.querySelectorAll('.autocomplete-list').forEach(l => l.classList.remove('active'));
+                }
+            });
+        }
+
+        function mostrarAutocomplete(input, lista, container) {
+            const valor = input.value.toUpperCase().trim();
+            const filtrados = valor ? lista.filter(i => i.valor.toUpperCase().includes(valor)) : lista;
+
+            container.innerHTML = '';
+            if (filtrados.length === 0) {
+                container.classList.remove('active');
+                return;
+            }
+
+            filtrados.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'autocomplete-item';
+                const nome = document.createElement('span');
+                nome.textContent = item.valor;
+                const qtd = document.createElement('span');
+                qtd.className = 'qtd';
+                qtd.textContent = item.qtd;
+                div.appendChild(nome);
+                div.appendChild(qtd);
+                div.addEventListener('mousedown', e => {
+                    e.preventDefault(); // nao perde o foco antes de escolher
+                    input.value = item.valor;
+                    container.classList.remove('active');
+                    filtrarDados();
+                });
+                container.appendChild(div);
+            });
+            container.classList.add('active');
+        }
+
+        // valor escolhido da lista = igual (sem diferenciar maiusculas); digitado em parte = contem
+        function casaTexto(campo, filtro, lista) {
+            if (!filtro) return true;
+            const f = filtro.toUpperCase();
+            const exato = lista.some(i => i.valor.toUpperCase() === f);
+            const v = campo.toUpperCase();
+            return exato ? v === f : v.includes(f);
+        }
+
+        // ---------- busca pelos filtros ----------
+        function filtrarDados() {
+            if (document.getElementById('searchMultipleSerial').value.trim()) {
+                buscarMultiplosSerial();
+                return;
+            }
+
+            const searchSerial = normSerial(document.getElementById('searchSerial').value);
+            const searchIdMarte = txt(document.getElementById('searchIdMarte').value);
+            const filterCliente = txt(document.getElementById('filterCliente').value);
+            const filterProjeto = txt(document.getElementById('filterProjeto').value);
+            const idNorm = searchIdMarte ? normId(searchIdMarte) : '';
+
+            dadosFiltrados = dados.filter(d => {
+                if (searchSerial && !d.serial.includes(searchSerial)) return false;
+                if (idNorm && normId(d.id_marte) !== idNorm) return false;
+                if (!casaTexto(d.cliente, filterCliente, clientesUnicos)) return false;
+                if (!casaTexto(d.projeto, filterProjeto, projetosUnicos)) return false;
+                return true;
+            });
+
+            document.getElementById('multipleResultsSection').classList.remove('active');
+
+            let aviso = '';
+            if (dadosFiltrados.length === 0) {
+                if (searchIdMarte && !dados.some(d => normId(d.id_marte) === idNorm)) {
+                    aviso = '⚠️ ID MARTE "' + searchIdMarte + '" não encontrado';
+                } else if (searchSerial && !dados.some(d => d.serial.includes(searchSerial))) {
+                    aviso = '⚠️ SERIAL "' + searchSerial + '" não encontrado';
+                } else {
+                    aviso = '⚠️ Nenhum módulo com essa combinação de filtros';
+                }
+            }
+            renderizarTabela(dadosFiltrados, aviso);
+        }
+
+        // ---------- busca por lista de SERIALs ----------
+        function buscarMultiplosSerial() {
+            const texto = document.getElementById('searchMultipleSerial').value;
+            const seriais = [...new Set(
+                texto.split(/[\r\n,;\t]+/).map(normSerial).filter(s => s.length > 0)
+            )];
+
+            if (seriais.length === 0) {
+                alert('Cole uma lista de SERIALs (um por linha)');
+                return;
+            }
+
+            const porSerial = new Map();
+            dados.forEach(d => {
+                if (!d.serial) return;
+                if (!porSerial.has(d.serial)) porSerial.set(d.serial, []);
+                porSerial.get(d.serial).push(d);
+            });
+
+            const encontrados = [];
+            const naoEncontrados = [];
+            let qtdSeriaisEncontrados = 0;
+            seriais.forEach(s => {
+                const itens = porSerial.get(s);
+                if (itens) {
+                    qtdSeriaisEncontrados++;
+                    encontrados.push(...itens);
+                } else {
+                    naoEncontrados.push(s);
+                }
+            });
+
+            dadosFiltrados = encontrados;
+
+            document.getElementById('countEncontrados').textContent =
+                qtdSeriaisEncontrados + ' de ' + seriais.length + ' SERIAL(s)';
+            document.getElementById('countNaoEncontrados').textContent = naoEncontrados.length;
+            const lista = document.getElementById('naoEncontradosList');
+            if (naoEncontrados.length === 0) {
+                lista.textContent = '✅ Todos os SERIALs foram encontrados!';
+                lista.style.color = '#28a745';
+            } else {
+                lista.textContent = naoEncontrados.join('\n');
+                lista.style.color = '#d32f2f';
+            }
+            document.getElementById('multipleResultsSection').classList.add('active');
+
+            renderizarTabela(encontrados, encontrados.length === 0 ? '⚠️ Nenhum SERIAL da lista foi encontrado' : '');
+        }
+
+        // ---------- limpar ----------
+        function limparFiltros() {
+            ['searchSerial', 'searchIdMarte', 'filterCliente', 'filterProjeto', 'searchMultipleSerial']
+                .forEach(id => document.getElementById(id).value = '');
+            document.querySelectorAll('.autocomplete-list').forEach(l => l.classList.remove('active'));
+            document.getElementById('multipleResultsSection').classList.remove('active');
+            dadosFiltrados = dados;
+            renderizarTabela(dados, '');
+        }
+
+        // ---------- selecao e Padrao SAAM ----------
+        function checkboxesLinhas() {
+            return Array.from(document.querySelectorAll('#tableBody input[type="checkbox"]'));
+        }
+
+        function selecionarTodos(checked) {
+            checkboxesLinhas().forEach(cb => cb.checked = checked);
+            atualizarSelectionToolbar();
+        }
+
+        function atualizarSelectionToolbar() {
+            const cbs = checkboxesLinhas();
+            const selecionados = cbs.filter(cb => cb.checked).length;
+            const toolbar = document.getElementById('selectionToolbar');
+            const count = document.getElementById('selectionCount');
+
+            document.getElementById('selectAllCheckbox').checked = cbs.length > 0 && selecionados === cbs.length;
+
+            if (dadosFiltrados.length === 0) {
+                toolbar.classList.remove('active');
+                document.getElementById('sqlOutput').classList.remove('active');
+                return;
+            }
+            toolbar.classList.add('active');
+            count.textContent = selecionados > 0
+                ? selecionados + ' modulo(s) selecionado(s)'
+                : 'Nenhum selecionado: o Padrao SAAM usa os ' + dadosFiltrados.length + ' modulo(s) da tabela';
+        }
+
+        function limparSelecao() {
+            checkboxesLinhas().forEach(cb => cb.checked = false);
+            document.getElementById('sqlOutput').classList.remove('active');
+            atualizarSelectionToolbar();
+        }
+
+        function sqlTexto(v) {
+            return "'" + txt(v).replace(/'/g, "''") + "'";
+        }
+
+        function sqlNumero(v) {
+            const s = txt(v);
+            if (s === '') return 'NULL';
+            return /^\d+$/.test(s) ? s : sqlTexto(s);
+        }
+
+        function gerarSqlSaam() {
+            const marcados = checkboxesLinhas()
+                .filter(cb => cb.checked)
+                .map(cb => dadosFiltrados[parseInt(cb.dataset.idx, 10)]);
+            const selecionados = marcados.length > 0 ? marcados : dadosFiltrados;
+
+            if (selecionados.length === 0) {
+                alert('Nenhum modulo na tabela');
+                return;
+            }
+
+            const values = selecionados.map(d =>
+                '(' + sqlNumero(d.id_marte) + ', ' + sqlNumero(d.num_porta) + ', ' +
+                sqlTexto(d.cliente) + ', ' + sqlTexto(d.projeto) + ', ' +
+                sqlTexto(d.serial) + ', ' + sqlTexto(d.hw_model) + ')'
+            ).join(',\n');
+
+            document.getElementById('sqlHeader').textContent =
+                'Padrao SAAM (' + selecionados.length + ' modulo(s)):';
+            document.getElementById('sqlContent').textContent = values;
+            document.getElementById('sqlOutput').classList.add('active');
+            document.getElementById('sqlOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copiarSql() {
+            const sql = document.getElementById('sqlContent').textContent;
+            const ok = () => alert('Padrao copiado para area de transferencia!');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(sql).then(ok).catch(() => copiarAntigo(sql, ok));
+            } else {
+                copiarAntigo(sql, ok);
+            }
+        }
+
+        function copiarAntigo(texto, ok) {
+            const ta = document.createElement('textarea');
+            ta.value = texto;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const deu = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (deu) ok(); else alert('Nao foi possivel copiar. Selecione o texto e use Ctrl+C.');
+        }
+
+        // ---------- tabela ----------
+        function renderizarTabela(lista, aviso) {
+            const tbody = document.getElementById('tableBody');
+            const countResults = document.getElementById('countResults');
+            const emptyState = document.getElementById('emptyState');
+            const tableWrapper = document.getElementById('tableWrapper');
+
+            document.getElementById('sqlOutput').classList.remove('active');
+            document.getElementById('selectAllCheckbox').checked = false;
+
+            if (lista.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                tableWrapper.style.display = 'none';
+                document.getElementById('emptyMsg').textContent = aviso || 'Nenhum resultado encontrado';
+                countResults.innerHTML = '<span class="alerta">' + esc(aviso || 'Nenhum resultado encontrado') + '</span>';
+                atualizarSelectionToolbar();
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            tableWrapper.style.display = 'block';
+            countResults.textContent = 'Total: ' + lista.length + ' modulo(s) encontrado(s) de ' + dados.length;
+
+            tbody.innerHTML = lista.map((d, i) =>
+                '<tr>' +
+                '<td class="checkbox-cell"><input type="checkbox" data-idx="' + i + '" onchange="atualizarSelectionToolbar()" /></td>' +
+                '<td><span class="serial-cell">' + (d.serial ? esc(d.serial) : '—') + '</span></td>' +
+                '<td>' + esc(d.id_marte) + '</td>' +
+                '<td>' + esc(d.num_porta) + '</td>' +
+                '<td>' + (d.cliente ? '<span class="badge badge-cliente">' + esc(d.cliente) + '</span>' : '—') + '</td>' +
+                '<td>' + (d.projeto ? '<span class="badge badge-projeto">' + esc(d.projeto) + '</span>' : '—') + '</td>' +
+                '<td>' + esc(d.host) + '</td>' +
+                '<td>' + esc(d.db_instance) + '</td>' +
+                '<td>' + esc(d.db_name) + '</td>' +
+                '<td>' + esc(d.hw_model) + '</td>' +
+                '</tr>'
+            ).join('');
+
+            atualizarSelectionToolbar();
+        }
+
+        // ---------- inicio ----------
+        async function inicializar() {
+            configurarAutocomplete();
+            ['searchSerial', 'searchIdMarte'].forEach(id =>
+                document.getElementById(id).addEventListener('keydown', e => {
+                    if (e.key === 'Enter') filtrarDados();
+                })
+            );
+            document.getElementById('campoSenha').addEventListener('keydown', e => {
+                if (e.key === 'Enter') entrar();
+            });
+            const guardada = lerSenhaGuardada();
+            if (guardada) {
+                await entrar(guardada);
+            } else {
+                mostrarTelaSenha('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', inicializar);
+    </script>
+</body>
+</html>
