@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-14T06:00:01",
-  "calculado_em": "2026-12-14T08:33:25",
-  "data_referencia": "2026-12-14",
-  "em_operacao": 1239,
-  "ate_1_dia": 708,
-  "pct_ate_1_dia": 57.1,
+  "atualizado_em": "2026-12-15T06:00:02",
+  "calculado_em": "2026-12-15T08:20:04",
+  "data_referencia": "2026-12-15",
+  "em_operacao": 1236,
+  "ate_1_dia": 943,
+  "pct_ate_1_dia": 76.3,
   "ate_7_dias": 1129,
-  "pct_ate_7_dias": 91.1,
+  "pct_ate_7_dias": 91.3,
   "clientes": 13,
-  "filiais": 25,
-  "locais": 57,
-  "modulos": 1204,
+  "filiais": 24,
+  "locais": 56,
+  "modulos": 1201,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 528
+      "qtd": 526
     },
     {
       "nome": "Arauco",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Comber",
-      "qtd": 56
+      "qtd": 55
     },
     {
       "nome": "Ecourbis",
@@ -61,15 +61,15 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 191
+      "qtd": 192
     },
     {
       "nome": "MS - New",
-      "qtd": 125
+      "qtd": 126
     },
     {
       "nome": "MA",
-      "qtd": 92
+      "qtd": 91
     },
     {
       "nome": "UNF SP",
