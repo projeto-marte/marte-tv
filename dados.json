@@ -1,17 +1,17 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-15T06:00:02",
-  "calculado_em": "2026-12-15T10:20:04",
-  "data_referencia": "2026-12-15",
-  "em_operacao": 1236,
-  "ate_1_dia": 943,
-  "pct_ate_1_dia": 76.3,
-  "ate_7_dias": 1129,
-  "pct_ate_7_dias": 91.3,
+  "atualizado_em": "2026-12-16T06:00:01",
+  "calculado_em": "2026-12-16T07:58:13",
+  "data_referencia": "2026-12-16",
+  "em_operacao": 1234,
+  "ate_1_dia": 963,
+  "pct_ate_1_dia": 78.0,
+  "ate_7_dias": 1119,
+  "pct_ate_7_dias": 90.7,
   "clientes": 13,
   "filiais": 24,
   "locais": 56,
-  "modulos": 1201,
+  "modulos": 1199,
   "top_clientes": [
     {
       "nome": "Suzano",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 173
+      "qtd": 169
     },
     {
       "nome": "PacoPedra",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Comber",
-      "qtd": 55
+      "qtd": 56
     },
     {
       "nome": "Ecourbis",
@@ -51,7 +51,7 @@
     },
     {
       "nome": "Tecnoterra",
-      "qtd": 22
+      "qtd": 23
     }
   ],
   "top_filiais": [
@@ -61,11 +61,11 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 192
+      "qtd": 193
     },
     {
       "nome": "MS - New",
-      "qtd": 126
+      "qtd": 125
     },
     {
       "nome": "MA",
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 1063,
-      "total": 2080
+      "novas": 1064,
+      "total": 2081
     }
   ]
 }
