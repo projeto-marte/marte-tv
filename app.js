@@ -62,12 +62,15 @@
     var max = Math.max.apply(null, itens.map(function (i) { return i.qtd; })) || 1;
     itens.forEach(function (i) {
       var nome = el("span", "nome", i.nome || "(sem nome)");
-      nome.title = i.nome || "";
       var trilho = el("span", "trilho");
       var barra = el("span", "barra");
       barra.style.width = "0%";
       trilho.appendChild(barra);
       trilho.appendChild(el("span", "qtd", fmt.format(i.qtd)));
+      var dica = (i.nome || "(sem nome)") + ": " + fmt.format(i.qtd) +
+        (i.qtd === 1 ? " instalação funcionando" : " instalações funcionando");
+      nome.setAttribute("data-dica", dica);
+      trilho.setAttribute("data-dica", dica);
       container.appendChild(nome);
       container.appendChild(trilho);
       // largura máxima 85% para sobrar espaço ao número
@@ -164,6 +167,86 @@
     ultimaEvolucao = d.evolucao_anual || [];
     grafico(document.getElementById("grafico-evolucao"), ultimaEvolucao);
   }
+
+
+  /* ---------------- explicação dos indicadores ---------------- */
+  // Passar o mouse (ou tocar, no celular) num quadro mostra o que o
+  // número significa, em linguagem simples (texto no data-ajuda do HTML).
+
+  var caixaAjuda = document.getElementById("ajuda");
+  var alvoAtual = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ajuda]"), function (card) {
+    var rot = card.querySelector(".rotulo, h3");
+    if (rot && !rot.querySelector(".info")) {
+      var i = el("span", "info", "i");
+      i.setAttribute("aria-hidden", "true");
+      var sub = rot.querySelector(".sub");
+      if (sub) rot.insertBefore(i, sub); else rot.appendChild(i);
+    }
+    card.setAttribute("aria-description", card.getAttribute("data-ajuda"));
+  });
+
+  function tituloDe(alvo) {
+    if (alvo.hasAttribute("data-dica")) return "";
+    var rot = alvo.querySelector(".rotulo, h3");
+    if (!rot) return "";
+    var t = rot.cloneNode(true);
+    Array.prototype.forEach.call(t.querySelectorAll(".info, .sub"), function (n) { n.remove(); });
+    return t.textContent.trim();
+  }
+
+  function mostrarAjuda(alvo, x, y) {
+    var texto = alvo.getAttribute("data-dica") || alvo.getAttribute("data-ajuda");
+    if (!texto) return;
+    caixaAjuda.textContent = "";
+    var tit = tituloDe(alvo);
+    if (tit) caixaAjuda.appendChild(el("strong", null, tit));
+    caixaAjuda.appendChild(document.createTextNode(texto));
+    caixaAjuda.hidden = false;
+    alvoAtual = alvo;
+    posicionarAjuda(x, y);
+  }
+
+  function posicionarAjuda(x, y) {
+    var w = caixaAjuda.offsetWidth, h = caixaAjuda.offsetHeight;
+    var px = x + 18, py = y + 18;
+    if (px + w > window.innerWidth - 8) px = Math.max(8, x - w - 18);
+    if (py + h > window.innerHeight - 8) py = Math.max(8, y - h - 18);
+    caixaAjuda.style.left = px + "px";
+    caixaAjuda.style.top = py + "px";
+  }
+
+  function esconderAjuda() {
+    caixaAjuda.hidden = true;
+    alvoAtual = null;
+  }
+
+  function alvoDe(ev) {
+    var t = ev.target;
+    return t && t.closest ? (t.closest("[data-dica]") || t.closest("[data-ajuda]")) : null;
+  }
+
+  // no celular, o toque gera um "mousemove" falso antes do clique:
+  // ignora o mouse logo depois de um toque
+  var ultimoToque = 0;
+  document.addEventListener("touchstart", function () { ultimoToque = Date.now(); }, { passive: true });
+
+  document.addEventListener("mousemove", function (ev) {
+    if (Date.now() - ultimoToque < 1000) return;
+    var alvo = alvoDe(ev);
+    if (!alvo) { if (alvoAtual) esconderAjuda(); return; }
+    if (alvo !== alvoAtual) mostrarAjuda(alvo, ev.clientX, ev.clientY);
+    else posicionarAjuda(ev.clientX, ev.clientY);
+  });
+  document.addEventListener("mouseleave", esconderAjuda);
+
+  // toque (celular/tablet): toca para abrir, toca de novo ou fora para fechar
+  document.addEventListener("click", function (ev) {
+    var alvo = alvoDe(ev);
+    if (!alvo || alvo === alvoAtual) { esconderAjuda(); return; }
+    mostrarAjuda(alvo, ev.clientX, ev.clientY);
+  });
 
   /* ---------------- dados ---------------- */
 

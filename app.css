@@ -176,7 +176,7 @@ body { overflow: hidden; }
 }
 
 .faixa { padding: 14px 18px; }
-.faixa .rotulo { font-size: 15px; }
+.faixa .rotulo { font-size: 14px; }
 .faixa .valor { font-size: 54px; margin: auto 0; }
 
 /* Top 10 */
@@ -234,6 +234,40 @@ body { overflow: hidden; }
 }
 
 .vazio { color: var(--rotulo); font-size: 18px; }
+
+/* ----------------------------------------------------------
+   EXPLICAÇÃO DOS INDICADORES (passar o mouse / tocar)
+   ---------------------------------------------------------- */
+
+[data-ajuda] { cursor: help; }
+.info {
+  display: inline-block;
+  margin-left: 8px;
+  width: 1.15em; height: 1.15em; line-height: 1.15em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  text-align: center;
+  font-size: .8em; font-weight: 700; font-style: normal;
+  opacity: .55;
+  vertical-align: .1em;
+}
+body.ocioso .info { opacity: 0; }
+body.ocioso .ajuda { display: none; }
+
+.ajuda {
+  position: fixed;
+  z-index: 20;
+  max-width: 420px;
+  padding: 14px 16px;
+  background: #F1F5F9;
+  color: #0A1F33;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  font-size: 15px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.ajuda strong { display: block; margin-bottom: 4px; font-size: 14px; letter-spacing: .3px; }
 
 /* ----------------------------------------------------------
    BARRA DE STATUS
@@ -327,6 +361,8 @@ body.mobile .painel h3 { font-size: 15px; }
 body.mobile .barras .nome { font-size: 14px; max-width: 150px; }
 body.mobile .barras .qtd { font-size: 14px; }
 body.mobile .barras .barra { height: 18px; }
+
+body.mobile .ajuda { left: 12px !important; right: 12px; max-width: none; }
 
 body.mobile .status {
   left: 0; right: 0; bottom: 0;

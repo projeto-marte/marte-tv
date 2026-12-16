@@ -1,7 +1,7 @@
 {
   "versao": 3,
   "atualizado_em": "2026-12-16T06:00:01",
-  "calculado_em": "2026-12-16T07:58:13",
+  "calculado_em": "2026-12-16T11:06:58",
   "data_referencia": "2026-12-16",
   "em_operacao": 1234,
   "ate_1_dia": 963,
@@ -99,38 +99,38 @@
   "evolucao_anual": [
     {
       "ano": 2020,
-      "novas": 2,
-      "total": 2
+      "novas": 6,
+      "total": 6
     },
     {
       "ano": 2021,
-      "novas": 145,
-      "total": 147
+      "novas": 186,
+      "total": 192
     },
     {
       "ano": 2022,
-      "novas": 43,
-      "total": 190
+      "novas": 74,
+      "total": 266
     },
     {
       "ano": 2023,
-      "novas": 317,
-      "total": 507
+      "novas": 390,
+      "total": 656
     },
     {
       "ano": 2024,
-      "novas": 260,
-      "total": 767
+      "novas": 431,
+      "total": 1087
     },
     {
       "ano": 2025,
-      "novas": 250,
-      "total": 1017
+      "novas": 234,
+      "total": 1321
     },
     {
       "ano": 2026,
-      "novas": 1064,
-      "total": 2081
+      "novas": 331,
+      "total": 1652
     }
   ]
 }
