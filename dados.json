@@ -1,17 +1,17 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-16T06:00:01",
-  "calculado_em": "2026-12-16T11:06:58",
-  "data_referencia": "2026-12-16",
-  "em_operacao": 1234,
-  "ate_1_dia": 963,
-  "pct_ate_1_dia": 78.0,
-  "ate_7_dias": 1119,
-  "pct_ate_7_dias": 90.7,
+  "atualizado_em": "2026-12-18T06:00:01",
+  "calculado_em": "2026-12-18T09:31:34",
+  "data_referencia": "2026-12-18",
+  "em_operacao": 1235,
+  "ate_1_dia": 949,
+  "pct_ate_1_dia": 76.8,
+  "ate_7_dias": 1123,
+  "pct_ate_7_dias": 90.9,
   "clientes": 13,
   "filiais": 24,
   "locais": 56,
-  "modulos": 1199,
+  "modulos": 1200,
   "top_clientes": [
     {
       "nome": "Suzano",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 169
+      "qtd": 170
     },
     {
       "nome": "PacoPedra",
@@ -61,15 +61,15 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 193
+      "qtd": 191
     },
     {
       "nome": "MS - New",
-      "qtd": 125
+      "qtd": 126
     },
     {
       "nome": "MA",
-      "qtd": 91
+      "qtd": 92
     },
     {
       "nome": "UNF SP",
@@ -80,12 +80,12 @@
       "qtd": 71
     },
     {
-      "nome": "Dois A",
+      "nome": "BA - MUCURI",
       "qtd": 59
     },
     {
-      "nome": "BA - MUCURI",
-      "qtd": 58
+      "nome": "Dois A",
+      "qtd": 59
     },
     {
       "nome": "MS - NOVA TJL",
