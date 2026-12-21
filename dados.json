@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-18T06:00:01",
-  "calculado_em": "2026-12-18T09:31:34",
-  "data_referencia": "2026-12-18",
-  "em_operacao": 1235,
-  "ate_1_dia": 949,
-  "pct_ate_1_dia": 76.8,
-  "ate_7_dias": 1123,
-  "pct_ate_7_dias": 90.9,
+  "atualizado_em": "2026-12-21T06:00:01",
+  "calculado_em": "2026-12-21T09:20:06",
+  "data_referencia": "2026-12-21",
+  "em_operacao": 1232,
+  "ate_1_dia": 664,
+  "pct_ate_1_dia": 53.9,
+  "ate_7_dias": 1103,
+  "pct_ate_7_dias": 89.5,
   "clientes": 13,
   "filiais": 24,
-  "locais": 56,
-  "modulos": 1200,
+  "locais": 57,
+  "modulos": 1197,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 526
+      "qtd": 527
     },
     {
       "nome": "Arauco",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 170
+      "qtd": 168
     },
     {
       "nome": "PacoPedra",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Comber",
-      "qtd": 56
+      "qtd": 55
     },
     {
       "nome": "Ecourbis",
@@ -51,7 +51,7 @@
     },
     {
       "nome": "Tecnoterra",
-      "qtd": 23
+      "qtd": 22
     }
   ],
   "top_filiais": [
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 191
+      "qtd": 192
     },
     {
       "nome": "MS - New",
@@ -69,7 +69,7 @@
     },
     {
       "nome": "MA",
-      "qtd": 92
+      "qtd": 93
     },
     {
       "nome": "UNF SP",
@@ -80,12 +80,12 @@
       "qtd": 71
     },
     {
-      "nome": "BA - MUCURI",
+      "nome": "Dois A",
       "qtd": 59
     },
     {
-      "nome": "Dois A",
-      "qtd": 59
+      "nome": "BA - MUCURI",
+      "qtd": 58
     },
     {
       "nome": "MS - NOVA TJL",
