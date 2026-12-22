@@ -1,17 +1,17 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-21T06:00:01",
-  "calculado_em": "2026-12-21T09:20:06",
-  "data_referencia": "2026-12-21",
-  "em_operacao": 1232,
-  "ate_1_dia": 664,
-  "pct_ate_1_dia": 53.9,
-  "ate_7_dias": 1103,
+  "atualizado_em": "2026-12-22T06:00:02",
+  "calculado_em": "2026-12-22T10:20:06",
+  "data_referencia": "2026-12-22",
+  "em_operacao": 1229,
+  "ate_1_dia": 893,
+  "pct_ate_1_dia": 72.7,
+  "ate_7_dias": 1100,
   "pct_ate_7_dias": 89.5,
   "clientes": 13,
   "filiais": 24,
   "locais": 57,
-  "modulos": 1197,
+  "modulos": 1194,
   "top_clientes": [
     {
       "nome": "Suzano",
@@ -19,7 +19,7 @@
     },
     {
       "nome": "Arauco",
-      "qtd": 197
+      "qtd": 196
     },
     {
       "nome": "SUZANO - SILVICULTURA",
@@ -31,11 +31,11 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 59
+      "qtd": 58
     },
     {
       "nome": "Comber",
-      "qtd": 55
+      "qtd": 54
     },
     {
       "nome": "Ecourbis",
@@ -57,7 +57,7 @@
   "top_filiais": [
     {
       "nome": "Arauco",
-      "qtd": 197
+      "qtd": 196
     },
     {
       "nome": "ARAMUC",
@@ -80,11 +80,11 @@
       "qtd": 71
     },
     {
-      "nome": "Dois A",
-      "qtd": 59
+      "nome": "BA - MUCURI",
+      "qtd": 58
     },
     {
-      "nome": "BA - MUCURI",
+      "nome": "Dois A",
       "qtd": 58
     },
     {
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 331,
-      "total": 1652
+      "novas": 332,
+      "total": 1653
     }
   ]
 }
