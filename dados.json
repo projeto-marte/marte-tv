@@ -1,21 +1,21 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-22T06:00:02",
-  "calculado_em": "2026-12-22T16:20:06",
-  "data_referencia": "2026-12-22",
-  "em_operacao": 1229,
-  "ate_1_dia": 893,
-  "pct_ate_1_dia": 72.7,
-  "ate_7_dias": 1100,
-  "pct_ate_7_dias": 89.5,
+  "atualizado_em": "2026-12-23T06:00:01",
+  "calculado_em": "2026-12-23T07:59:56",
+  "data_referencia": "2026-12-23",
+  "em_operacao": 1231,
+  "ate_1_dia": 897,
+  "pct_ate_1_dia": 72.9,
+  "ate_7_dias": 1109,
+  "pct_ate_7_dias": 90.1,
   "clientes": 13,
   "filiais": 24,
   "locais": 57,
-  "modulos": 1194,
+  "modulos": 1196,
   "top_clientes": [
     {
       "nome": "Suzano",
-      "qtd": 527
+      "qtd": 528
     },
     {
       "nome": "Arauco",
@@ -23,11 +23,11 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 168
+      "qtd": 167
     },
     {
       "nome": "PacoPedra",
-      "qtd": 71
+      "qtd": 72
     },
     {
       "nome": "Dois A",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Comber",
-      "qtd": 54
+      "qtd": 55
     },
     {
       "nome": "Ecourbis",
@@ -69,7 +69,7 @@
     },
     {
       "nome": "MA",
-      "qtd": 93
+      "qtd": 94
     },
     {
       "nome": "UNF SP",
@@ -77,7 +77,7 @@
     },
     {
       "nome": "PacoPedra",
-      "qtd": 71
+      "qtd": 72
     },
     {
       "nome": "BA - MUCURI",
@@ -93,7 +93,7 @@
     },
     {
       "nome": "Comber Logística",
-      "qtd": 39
+      "qtd": 40
     }
   ],
   "evolucao_anual": [
@@ -129,8 +129,8 @@
     },
     {
       "ano": 2026,
-      "novas": 350,
-      "total": 1671
+      "novas": 351,
+      "total": 1672
     }
   ]
 }
