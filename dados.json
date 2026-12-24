@@ -1,13 +1,13 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-23T06:00:01",
-  "calculado_em": "2026-12-23T07:59:56",
-  "data_referencia": "2026-12-23",
+  "atualizado_em": "2026-12-24T06:00:01",
+  "calculado_em": "2026-12-24T11:28:26",
+  "data_referencia": "2026-12-24",
   "em_operacao": 1231,
-  "ate_1_dia": 897,
-  "pct_ate_1_dia": 72.9,
-  "ate_7_dias": 1109,
-  "pct_ate_7_dias": 90.1,
+  "ate_1_dia": 867,
+  "pct_ate_1_dia": 70.4,
+  "ate_7_dias": 1112,
+  "pct_ate_7_dias": 90.3,
   "clientes": 13,
   "filiais": 24,
   "locais": 57,
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 167
+      "qtd": 168
     },
     {
       "nome": "PacoPedra",
@@ -35,7 +35,7 @@
     },
     {
       "nome": "Comber",
-      "qtd": 55
+      "qtd": 54
     },
     {
       "nome": "Ecourbis",
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 192
+      "qtd": 193
     },
     {
       "nome": "MS - New",
@@ -69,7 +69,7 @@
     },
     {
       "nome": "MA",
-      "qtd": 94
+      "qtd": 93
     },
     {
       "nome": "UNF SP",
@@ -81,7 +81,7 @@
     },
     {
       "nome": "BA - MUCURI",
-      "qtd": 58
+      "qtd": 59
     },
     {
       "nome": "Dois A",
