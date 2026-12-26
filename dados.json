@@ -1,17 +1,17 @@
 {
   "versao": 3,
-  "atualizado_em": "2026-12-24T06:00:01",
-  "calculado_em": "2026-12-24T11:28:26",
-  "data_referencia": "2026-12-24",
-  "em_operacao": 1231,
-  "ate_1_dia": 867,
-  "pct_ate_1_dia": 70.4,
-  "ate_7_dias": 1112,
-  "pct_ate_7_dias": 90.3,
+  "atualizado_em": "2026-12-26T06:00:01",
+  "calculado_em": "2026-12-26T10:20:07",
+  "data_referencia": "2026-12-26",
+  "em_operacao": 1226,
+  "ate_1_dia": 519,
+  "pct_ate_1_dia": 42.3,
+  "ate_7_dias": 1062,
+  "pct_ate_7_dias": 86.6,
   "clientes": 13,
   "filiais": 24,
   "locais": 57,
-  "modulos": 1196,
+  "modulos": 1191,
   "top_clientes": [
     {
       "nome": "Suzano",
@@ -23,7 +23,7 @@
     },
     {
       "nome": "SUZANO - SILVICULTURA",
-      "qtd": 168
+      "qtd": 167
     },
     {
       "nome": "PacoPedra",
@@ -31,7 +31,7 @@
     },
     {
       "nome": "Dois A",
-      "qtd": 58
+      "qtd": 57
     },
     {
       "nome": "Comber",
@@ -50,8 +50,8 @@
       "qtd": 33
     },
     {
-      "nome": "Tecnoterra",
-      "qtd": 22
+      "nome": "Eucatex",
+      "qtd": 19
     }
   ],
   "top_filiais": [
@@ -61,7 +61,7 @@
     },
     {
       "nome": "ARAMUC",
-      "qtd": 193
+      "qtd": 192
     },
     {
       "nome": "MS - New",
@@ -81,11 +81,11 @@
     },
     {
       "nome": "BA - MUCURI",
-      "qtd": 59
+      "qtd": 58
     },
     {
       "nome": "Dois A",
-      "qtd": 58
+      "qtd": 57
     },
     {
       "nome": "MS - NOVA TJL",
